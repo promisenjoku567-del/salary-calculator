@@ -1,114 +1,74 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101827">
-<title>Salary Compass — Salary Calculator</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#080b10"><meta name="description" content="Salary Compass — a clean global salary calculator and currency converter."><title>Salary Compass — Global Salary Calculator</title>
 <style>
-:root{color-scheme:light;--bg:#f4f7fb;--surface:#fff;--surface2:#f7f9fc;--text:#172033;--muted:#69758a;--line:#e4e9f1;--accent:#315efb;--accent2:#244bd1;--good:#16845b;--shadow:0 14px 40px rgba(23,32,51,.07)}
-[data-theme="dark"]{color-scheme:dark;--bg:#0c1220;--surface:#151e2e;--surface2:#1b2638;--text:#edf2fb;--muted:#9aa8bd;--line:#2a374b;--accent:#7895ff;--accent2:#9bb0ff;--good:#5bd6a3;--shadow:0 14px 40px rgba(0,0,0,.22)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;transition:background .2s,color .2s}
-.wrap{width:min(940px,calc(100% - 32px));margin:0 auto;padding:34px 0 56px}
-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:var(--accent);color:white;display:grid;place-items:center;font-weight:800;font-size:20px;box-shadow:0 7px 18px #315efb38}.brand h1{font-size:19px;line-height:1.2;margin:0;letter-spacing:-.4px}.brand p{font-size:12px;color:var(--muted);margin:3px 0 0}.theme{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:11px;padding:9px 12px;cursor:pointer;font-size:13px}
-.hero{margin:0 0 22px}.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}.hero h2{font-size:clamp(25px,4vw,34px);letter-spacing:-1px;line-height:1.15;margin:7px 0}.hero p{color:var(--muted);margin:0;max-width:650px}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:19px;padding:24px;box-shadow:var(--shadow);margin-top:18px}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:20px}.panel h3{font-size:17px;margin:0;letter-spacing:-.3px}.sub{color:var(--muted);font-size:12px;margin:4px 0 0}.usd-tag{font-size:12px;font-weight:800;color:var(--good);background:color-mix(in srgb,var(--good) 10%,transparent);padding:5px 9px;border-radius:8px;white-space:nowrap}
-.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:0 0 7px}.input-wrap{position:relative}.prefix{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:700}.field input,.field select,.converter input,.converter select{width:100%;border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:11px;padding:13px 13px;font:inherit;outline:none;min-width:0}.field input{padding-left:32px}.field input:focus,.converter input:focus,.converter select:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 14%,transparent)}
-.actions{display:flex;gap:10px;margin-top:18px}.primary,.secondary{border:0;border-radius:11px;padding:12px 19px;font:700 14px inherit;cursor:pointer}.primary{background:var(--accent);color:white;flex:1}.primary:hover{background:var(--accent2)}.secondary{background:var(--surface2);border:1px solid var(--line);color:var(--text)}
-.settings{margin-top:18px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);padding:13px 14px}.settings summary{cursor:pointer;font-size:13px;font-weight:750;color:var(--text)}.settings-note{margin:7px 0 13px}.settings-fields{gap:11px}.settings-fields .field input{padding:11px 12px}.results{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:18px}.result{background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:14px 12px;min-width:0}.result span{display:block;color:var(--muted);font-size:11px;font-weight:700;margin-bottom:7px}.result strong{font-size:clamp(14px,2vw,18px);letter-spacing:-.4px;overflow-wrap:anywhere}.result small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.hint{font-size:12px;color:var(--muted);margin:13px 0 0}
-.converter{display:grid;grid-template-columns:1fr 1fr;gap:13px;align-items:end}.converter label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:7px}.converter .convert-result{grid-column:1/-1;background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:17px}.convert-result .label{color:var(--muted);font-size:12px}.convert-result strong{display:block;font-size:clamp(24px,4vw,32px);letter-spacing:-.8px;margin-top:4px;overflow-wrap:anywhere}.rate-line{font-size:11px;color:var(--muted);margin-top:7px}.status{font-size:11px;color:var(--muted);margin-top:10px;min-height:16px}.footer{text-align:center;color:var(--muted);font-size:11px;margin-top:22px}
-@media(max-width:650px){.wrap{padding-top:22px}.panel{padding:18px}.fields{grid-template-columns:1fr}.results{grid-template-columns:repeat(2,minmax(0,1fr))}.result:last-child{grid-column:1/-1}.converter{grid-template-columns:1fr}.converter .convert-result{grid-column:auto}.panel-head{margin-bottom:16px}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header>
- <div class="brand"><div class="logo">S</div><div><h1>Salary Compass</h1><p>Understand your income at every level</p></div></div>
- <button class="theme" id="themeBtn" type="button">☾ Dark mode</button>
-</header>
-<section class="hero"><div class="eyebrow">Simple salary calculator</div><h2>Know what you earn.</h2><p>Convert your salary between yearly, monthly, weekly, daily and hourly pay — with all salary calculations shown in US dollars.</p></section>
+:root{color-scheme:dark;--bg:#07090d;--panel:#0d1118;--panel2:#121823;--text:#f5f7fb;--muted:#8c96a8;--line:#252d3a;--purple:#8b5cf6;--green:#32d69a;--shadow:0 24px 70px #0008}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:48px 18px 60px;background:radial-gradient(ellipse at 8% 18%,#4c1d9550,transparent 35%),radial-gradient(ellipse at 94% 82%,#064e3b45,transparent 34%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}.wrap{width:min(900px,100%);margin:0 auto}.topbar{display:flex;justify-content:flex-end;align-items:center;margin-bottom:24px}.theme{border:1px solid var(--line);background:#111722;color:var(--text);border-radius:999px;padding:9px 14px;cursor:pointer;font-size:12px}.hero{text-align:center;margin:0 auto 30px}.hero h1{font-size:clamp(32px,6vw,48px);letter-spacing:-2px;line-height:1.08;margin:0;font-weight:850}.hero h1 span{background:linear-gradient(100deg,#f7f7fb 45%,#b7a2ff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:#a1a8b6;font-size:13px;margin:10px 0 0}.panel{background:linear-gradient(145deg,#10151eeb,#0a0e14f5);border:1px solid #303044;border-radius:22px;padding:clamp(18px,3vw,30px);box-shadow:var(--shadow),0 0 35px #7546d51a;position:relative;overflow:hidden}.panel:before{content:"";position:absolute;inset:0 auto auto 0;width:100%;height:1px;background:linear-gradient(90deg,transparent,#8b5cf6aa,#35d69a77,transparent)}.main-grid{display:grid;grid-template-columns:minmax(220px,.82fr) minmax(0,1.18fr);gap:30px;align-items:start}.eyebrow{font-size:10px;font-weight:800;letter-spacing:1.1px;color:#a5aabd;text-transform:uppercase;margin-bottom:10px}.field label,.converter label{display:block;font-size:11px;color:#aab2c0;font-weight:700;margin-bottom:7px}.input-wrap{position:relative}.currency-symbol{position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:17px;color:#8e98aa}.field input,.converter input,.converter select{width:100%;background:#151b26;border:1px solid #2b3444;border-radius:13px;color:#f6f7fb;padding:13px 14px;font:inherit;outline:none;min-width:0}.field input:focus,.converter input:focus,.converter select:focus{border-color:#8b72e9;box-shadow:0 0 0 3px #8b5cf626}.field .large-input{font-size:22px;font-weight:750;padding:14px 14px 14px 39px}.schedule{margin-top:16px}.schedule input{padding:10px 12px;font-size:13px}.schedule .field label{font-size:10px}.advanced{display:none;margin-top:12px;padding:14px;border:1px solid #283141;border-radius:13px;background:#101620}.advanced.open{display:block}.advanced-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.text-button{border:0;background:none;color:#a99aff;font-size:11px;font-weight:700;padding:12px 0 0;cursor:pointer}.right-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.live{white-space:nowrap;color:#75e5b4;background:#123528;border:1px solid #20543f;border-radius:99px;padding:5px 9px;font-size:10px;font-weight:750}.annual{font-size:clamp(34px,5vw,46px);letter-spacing:-1.6px;line-height:1.1;font-weight:850;margin:5px 0 17px}.results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.result{background:#151b26;border:1px solid #293242;border-radius:12px;padding:12px 10px;min-width:0}.result span{display:block;color:#9ba5b5;font-size:10px;margin-bottom:5px}.result strong{display:block;font-size:clamp(12px,1.6vw,16px);letter-spacing:-.3px;overflow-wrap:anywhere}.takehome{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:13px 15px;border:1px solid #33404c;border-radius:13px;background:linear-gradient(100deg,#211b3b,#102b29)}.takehome span{font-size:11px;font-weight:750}.takehome small{display:block;color:#a2aabd;font-size:9px;font-weight:400;margin-top:3px}.takehome strong{font-size:17px;text-align:right}.tax-row{display:grid;grid-template-columns:1fr 105px;gap:10px;align-items:end;margin-top:11px}.tax-row label{font-size:10px;color:#929cad}.tax-row input{width:100%;background:#111722;border:1px solid #293242;color:white;border-radius:9px;padding:8px 10px}.status{font-size:10px;color:#8f9aaa;margin-top:10px}.hint{font-size:10px;color:#828c9d;margin-top:13px}.actions{display:flex;justify-content:flex-end;margin-top:14px}.secondary{background:#171e29;color:#c9d0dc;border:1px solid #30394a;border-radius:9px;padding:8px 13px;font-size:11px;cursor:pointer}.section-title{font-size:17px;margin:0}.sub{font-size:12px;color:#909bad;margin:4px 0 17px}.converter-panel{margin-top:18px}.converter{display:grid;grid-template-columns:1fr 1fr;gap:12px}.converter .convert-result{grid-column:1/-1;background:#151b26;border:1px solid #293242;border-radius:13px;padding:15px}.convert-result .label{font-size:11px;color:#9ca7b7}.convert-result strong{display:block;font-size:clamp(24px,4vw,32px);margin-top:4px;overflow-wrap:anywhere}.rate-line{font-size:10px;color:#8e99aa;margin-top:5px}.footer{text-align:center;color:#697486;font-size:10px;margin-top:20px}
+@media(max-width:650px){body{padding:30px 14px 42px}.hero{margin-bottom:22px}.main-grid{grid-template-columns:1fr;gap:24px}.results{grid-template-columns:repeat(2,minmax(0,1fr))}.result:last-child{grid-column:auto}.converter{grid-template-columns:1fr}.converter .convert-result{grid-column:auto}.panel{border-radius:18px}.annual{font-size:39px}.takehome strong{font-size:15px}}
 
-<section class="panel">
- <div class="panel-head"><div><h3>Salary calculator</h3><p class="sub">Enter an amount in any one field, then calculate your equivalent pay.</p></div><span class="usd-tag">USD · US Dollar</span></div>
- <div class="fields">
-  <div class="field"><label for="yearly">Yearly salary</label><div class="input-wrap"><span class="prefix">$</span><input id="yearly" type="number" min="0" step="any" placeholder="e.g. 60000"></div></div>
-  <div class="field"><label for="monthly">Monthly salary</label><div class="input-wrap"><span class="prefix">$</span><input id="monthly" type="number" min="0" step="any" placeholder="Enter amount"></div></div>
-  <div class="field"><label for="weekly">Weekly salary</label><div class="input-wrap"><span class="prefix">$</span><input id="weekly" type="number" min="0" step="any" placeholder="Enter amount"></div></div>
-  <div class="field"><label for="daily">Daily pay</label><div class="input-wrap"><span class="prefix">$</span><input id="daily" type="number" min="0" step="any" placeholder="Enter amount"></div></div>
-  <div class="field"><label for="hourly">Hourly pay</label><div class="input-wrap"><span class="prefix">$</span><input id="hourly" type="number" min="0" step="any" placeholder="Enter amount"></div></div>
- </div>
- <details class="settings">
-  <summary>Adjust work schedule &amp; calculation settings</summary>
-  <p class="sub settings-note">Change these to match full-time, part-time, contract or other work arrangements.</p>
-  <div class="fields settings-fields">
-   <div class="field"><label for="weeksYear">Working weeks per year</label><input id="weeksYear" type="number" min="1" max="52" step="any" value="52"></div>
-   <div class="field"><label for="monthsYear">Months per year</label><input id="monthsYear" type="number" min="1" max="12" step="any" value="12"></div>
-   <div class="field"><label for="daysWeek">Working days per week</label><input id="daysWeek" type="number" min="0.1" max="7" step="any" value="5"></div>
-   <div class="field"><label for="hoursWeek">Working hours per week</label><input id="hoursWeek" type="number" min="0.1" max="168" step="any" value="40"></div>
-  </div>
- </details>
- <div class="actions"><button class="primary" id="calculate" type="button">Calculate salary</button><button class="secondary" id="reset" type="button">Reset</button></div>
- <div class="results" aria-live="polite">
-  <div class="result"><span>YEARLY</span><strong id="r-yearly">—</strong><small>Per year</small></div>
-  <div class="result"><span>MONTHLY</span><strong id="r-monthly">—</strong><small>Per month</small></div>
-  <div class="result"><span>WEEKLY</span><strong id="r-weekly">—</strong><small>Per week</small></div>
-  <div class="result"><span>DAILY</span><strong id="r-daily">—</strong><small>5 workdays/week</small></div>
-  <div class="result"><span>HOURLY</span><strong id="r-hourly">—</strong><small>40 work hours/week</small></div>
- </div>
- <p class="hint">Default assumptions are 52 working weeks, 12 months, 5 workdays per week and 40 work hours per week. Adjust them above to reflect your schedule. Salary results always remain in USD.</p>
-</section>
+/* Functional light theme: override fixed dark surfaces as well as theme variables. */
+:root[data-theme="light"]{color-scheme:light;--bg:#f3f5fa;--panel:#ffffff;--panel2:#f7f8fc;--text:#182235;--muted:#667085;--line:#dce2ec;--shadow:0 20px 55px #26334a18}
+:root[data-theme="light"] body{background:radial-gradient(ellipse at 8% 18%,#8b5cf626,transparent 35%),radial-gradient(ellipse at 94% 82%,#32d69a22,transparent 34%),var(--bg);color:var(--text)}
+:root[data-theme="light"] .theme{background:#fff;color:#263247;border-color:#dce2ec}
+:root[data-theme="light"] .hero h1 span{background:linear-gradient(100deg,#202b42 45%,#7050c8);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme="light"] .hero p,:root[data-theme="light"] .sub,:root[data-theme="light"] .hint,:root[data-theme="light"] .status,:root[data-theme="light"] .footer{color:#68758a}
+:root[data-theme="light"] .panel{background:linear-gradient(145deg,#ffffff,#f8faff);border-color:#dce2ec;box-shadow:0 18px 48px #26334a12,0 0 28px #7546d50b}
+:root[data-theme="light"] .eyebrow,:root[data-theme="light"] .field label,:root[data-theme="light"] .converter label{color:#667085}
+:root[data-theme="light"] .currency-symbol{color:#667085}
+:root[data-theme="light"] .field input,:root[data-theme="light"] .converter input,:root[data-theme="light"] .converter select{background:#fff;border-color:#d8dfeb;color:#17243b}
+:root[data-theme="light"] .field input::placeholder,:root[data-theme="light"] .converter input::placeholder{color:#9aa4b5}
+:root[data-theme="light"] .advanced{background:#f5f7fc;border-color:#dce2ec}
+:root[data-theme="light"] .text-button{color:#6747c7}
+:root[data-theme="light"] .live{color:#13764e;background:#e6f7ef;border-color:#c4ead7}
+:root[data-theme="light"] .result{background:#f5f7fc;border-color:#e0e5ee}
+:root[data-theme="light"] .result span,:root[data-theme="light"] .rate-line,:root[data-theme="light"] .convert-result .label{color:#667085}
+:root[data-theme="light"] .takehome{background:linear-gradient(100deg,#f0ebff,#e8f8f1);border-color:#dcd8ed;color:#202b42}
+:root[data-theme="light"] .takehome small{color:#68758a}
+:root[data-theme="light"] .tax-row label{color:#667085}
+:root[data-theme="light"] .tax-row input{background:#fff;border-color:#d8dfeb;color:#17243b}
+:root[data-theme="light"] .secondary{background:#fff;color:#344054;border-color:#d8dfeb}
+:root[data-theme="light"] .converter .convert-result{background:#f5f7fc;border-color:#e0e5ee}
 
-<section class="panel">
- <div class="panel-head"><div><h3>Currency converter</h3><p class="sub">Want to know what your USD salary is worth in your local currency? Check it here.</p></div><span class="usd-tag">USD → Local</span></div>
- <div class="converter">
-  <div><label for="usdAmount">Amount in USD</label><input id="usdAmount" type="number" min="0" step="any" placeholder="Enter USD amount"></div>
-  <div><label for="targetCurrency">Convert USD to</label><select id="targetCurrency"></select></div>
-  <div class="convert-result"><div class="label" id="convertedLabel">Converted amount</div><strong id="convertedAmount">—</strong><div class="rate-line" id="rateLine">Exchange rate will appear here.</div></div>
- </div>
- <div class="status" id="fxStatus" aria-live="polite">Loading latest available exchange rates…</div>
- <p class="hint">Exchange rates are indicative and may differ from rates offered by banks, card providers or money-transfer services.</p>
-</section>
-<div class="footer">Salary Compass · Salary calculations in USD, with a separate currency converter</div>
-</div>
+</style></head><body><main class="wrap">
+<div class="topbar"><button class="theme" id="themeBtn" type="button">☀ Light mode</button></div>
+<section class="hero"><h1><span>Salary Compass.</span></h1><p>Understand your income at every level — from hourly wages to annual salary.</p></section>
+<section class="panel"><div class="main-grid"><div class="left"><div class="eyebrow">Your hourly rate</div><div class="field"><div class="input-wrap"><span class="currency-symbol">$</span><input class="large-input" id="hourly" type="number" min="0" step="any" placeholder="Enter hourly pay" inputmode="decimal"></div></div>
+<div class="schedule"><div class="field"><label for="hoursWeek">Hours per week</label><input id="hoursWeek" type="number" min="0.1" max="168" step="any" value="40"></div></div>
+<button class="text-button" id="settingsToggle" type="button" aria-expanded="false">＋ Advanced options (days, weeks, tax)</button>
+<div class="advanced" id="advanced"><div class="advanced-grid"><div class="field"><label for="daysWeek">Working days / week</label><input id="daysWeek" type="number" min="0.1" max="7" step="any" value="5"></div><div class="field"><label for="weeksYear">Working weeks / year</label><input id="weeksYear" type="number" min="1" max="52" step="any" value="52"></div><div class="field"><label for="monthsYear">Months / year</label><input id="monthsYear" type="number" min="1" max="12" step="any" value="12"></div></div><p class="hint">Adjust the schedule for part-time, full-time or contract work.</p></div>
+<div class="actions"><button class="secondary" id="reset" type="button">Reset calculator</button></div></div>
+<div class="right"><div class="right-head"><div class="eyebrow">Estimated annual salary</div><span class="live" id="resultStatus">● LIVE CALCULATION</span></div><div class="annual" id="annualHero">—</div><div class="results" aria-live="polite"><div class="result"><span>Monthly</span><strong id="r-monthly">—</strong></div><div class="result"><span>Biweekly</span><strong id="r-biweekly">—</strong></div><div class="result"><span>Weekly</span><strong id="r-weekly">—</strong></div><div class="result"><span>Daily</span><strong id="r-daily">—</strong></div></div>
+<div class="takehome"><div><span>Estimated take-home pay</span><small>After your selected tax estimate</small></div><strong id="takeHome">—</strong></div><div class="tax-row"><label for="taxRate">Estimated tax rate (%) — optional</label><input id="taxRate" type="number" min="0" max="100" step="0.1" placeholder="e.g. 22"></div><div class="hint">All salary calculations are shown in USD. Estimates are not a tax assessment.</div></div></div></section>
+<section class="panel converter-panel"><h2 class="section-title">Currency converter</h2><p class="sub">Your salary stays in USD. Convert an amount to another currency whenever you need.</p><div class="converter"><div><label for="usdAmount">Amount in USD</label><input id="usdAmount" type="number" min="0" step="any" placeholder="Enter USD amount" inputmode="decimal"></div><div><label for="targetCurrency">Convert USD to</label><select id="targetCurrency"></select></div><div class="convert-result"><div class="label" id="convertedLabel">USD converted to NGN</div><strong id="convertedAmount">—</strong><div class="rate-line" id="rateLine">Exchange rate will appear here.</div></div></div><div class="status" id="fxStatus" aria-live="polite">Loading latest available exchange rates…</div><p class="hint">Rates are indicative and may differ from bank or money-transfer provider rates.</p></section>
+<div class="footer">Salary Compass · Clear salary estimates, wherever you work.</div></main>
 <script>
 const ids=['yearly','monthly','weekly','daily','hourly'];
-const usdFmt=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2});
+const usdFmt=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2});
+const $=id=>document.getElementById(id);
 function getFactors(){
- const weeks=Number(document.getElementById('weeksYear').value);
- const months=Number(document.getElementById('monthsYear').value);
- const days=Number(document.getElementById('daysWeek').value);
- const hours=Number(document.getElementById('hoursWeek').value);
- if(!Number.isFinite(weeks)||weeks<=0||weeks>52||!Number.isFinite(months)||months<=0||months>12||!Number.isFinite(days)||days<=0||days>7||!Number.isFinite(hours)||hours<=0||hours>168){
-  alert('Check your work settings: weeks/year must be 1–52, months/year 1–12, days/week 0–7 and hours/week 0–168.');
-  return null;
- }
- return {yearly:1,monthly:months,weekly:weeks,daily:weeks*days,hourly:weeks*hours};
+ const weeks=Number($('weeksYear').value),months=Number($('monthsYear').value),days=Number($('daysWeek').value),hours=Number($('hoursWeek').value);
+ if(!Number.isFinite(weeks)||weeks<=0||weeks>52||!Number.isFinite(months)||months<=0||months>12||!Number.isFinite(days)||days<=0||days>7||!Number.isFinite(hours)||hours<=0||hours>168)return null;
+ return {yearly:1,monthly:months,weekly:weeks,biweekly:weeks/2,daily:weeks*days,hourly:weeks*hours};
 }
 function calculate(){
- const chosen=ids.find(id=>document.getElementById(id).value.trim()!=='');
- if(!chosen){alert('Enter a salary amount in one of the fields first.');return}
- const amount=Number(document.getElementById(chosen).value);
- if(!Number.isFinite(amount)||amount<0){alert('Enter a valid, non-negative amount.');return}
- const factors=getFactors();
- if(!factors)return;
- const annual=amount*factors[chosen];
- for(const id of ids){document.getElementById('r-'+id).textContent=usdFmt.format(annual/factors[id])}
+ const raw=$('hourly').value.trim();
+ if(!raw){['monthly','biweekly','weekly','daily'].forEach(id=>$('r-'+id).textContent='—');$('annualHero').textContent='—';$('resultStatus').textContent='AWAITING INPUT';$('takeHome').textContent='—';return}
+ const amount=Number(raw),f=getFactors();
+ if(!Number.isFinite(amount)||amount<0||!f){$('resultStatus').textContent='CHECK YOUR INPUTS';return}
+ const annual=amount*f.hourly;
+ ['monthly','biweekly','weekly','daily'].forEach(id=>$('r-'+id).textContent=usdFmt.format(annual/f[id]));
+ $('annualHero').textContent=usdFmt.format(annual);
+ const tax=Number($('taxRate').value);
+ $('takeHome').textContent=$('taxRate').value.trim()&&Number.isFinite(tax)&&tax>=0&&tax<=100?usdFmt.format(annual*(1-tax/100)):'Add an estimated tax rate';
+ $('resultStatus').textContent='● LIVE CALCULATION';
 }
-document.getElementById('calculate').addEventListener('click',calculate);
-ids.forEach(id=>document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')calculate()}));
-document.getElementById('reset').addEventListener('click',()=>{
- ids.forEach(id=>document.getElementById(id).value='');
- ids.forEach(id=>document.getElementById('r-'+id).textContent='—');
- document.getElementById('weeksYear').value=52;
- document.getElementById('monthsYear').value=12;
- document.getElementById('daysWeek').value=5;
- document.getElementById('hoursWeek').value=40;
-});
+['hourly','hoursWeek','weeksYear','monthsYear','daysWeek','taxRate'].forEach(id=>$(id).addEventListener('input',calculate));
+$('reset').addEventListener('click',()=>{['hourly','taxRate'].forEach(id=>$(id).value='');$('weeksYear').value=52;$('monthsYear').value=12;$('daysWeek').value=5;$('hoursWeek').value=40;calculate()});
+$('settingsToggle').addEventListener('click',()=>{$('advanced').classList.toggle('open');$('settingsToggle').setAttribute('aria-expanded',$('advanced').classList.contains('open'))});
 const themeBtn=document.getElementById('themeBtn');
 const savedTheme=localStorage.getItem('salary-compass-theme');
-const initialTheme=savedTheme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+const initialTheme=savedTheme||'dark';
 document.documentElement.dataset.theme=initialTheme;
-function updateThemeButton(){themeBtn.textContent=document.documentElement.dataset.theme==='dark'?'☀ Light mode':'☾ Dark mode'}
+function updateThemeButton(){const dark=document.documentElement.dataset.theme==='dark';themeBtn.textContent=dark?'☀ Light mode':'☾ Dark mode';themeBtn.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');document.querySelector('meta[name="theme-color"]').content=dark?'#080b10':'#f3f5fa'}
 updateThemeButton();
 themeBtn.addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;localStorage.setItem('salary-compass-theme',next);updateThemeButton()});
 
@@ -155,6 +115,4 @@ function formatCurrency(value,code){
 document.getElementById('usdAmount').addEventListener('input',updateConversion);
 select.addEventListener('change',updateConversion);
 loadRates();
-</script>
-</body>
-</html>
+</script></body></html>
